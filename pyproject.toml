@@ -1,0 +1,25 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = [
+    "setuptools",
+    "numpy",
+    "pocky @ git+https://github.com/emprice/pocky.git@main",
+]
+
+[project]
+name = "project"
+dynamic = ["version"]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "project.__version__"}
+
+[tool.setuptools.packages.find]
+namespaces = true
+where = ["src"]
+
+[tool.setuptools.package-data]
+"project.ext" = ["include/*.h"]
